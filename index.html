@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Евгений Онегин - Театр Харита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #121212;
+            font-family: 'Open Sans', sans-serif;
+            color: #F5E6D3;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+        
+        .logo h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #F5E6D3;
+        }
+        
+        .logo p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #B78C4B;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links a {
+            color: #F5E6D3;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #B78C4B;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #B78C4B;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .user-name {
+            color: #B78C4B;
+            font-weight: 600;
+        }
+        
+        .breadcrumbs {
+            padding: 30px 0 20px;
+            color: rgba(245, 230, 211, 0.6);
+        }
+        
+        .breadcrumbs a {
+            color: #B78C4B;
+            text-decoration: none;
+        }
+        
+        .opera-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .opera-image {
+            height: 500px;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://i.pinimg.com/1200x/5f/28/d2/5f28d288b44be6aff400c0db011cd1d4.jpg');
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(183, 140, 75, 0.3);
+        }
+        
+        .opera-title h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            color: #F5E6D3;
+            margin-bottom: 15px;
+        }
+        
+        .opera-subtitle {
+            font-size: 1.3rem;
+            color: #B78C4B;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        .opera-meta {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            text-align: center;
+        }
+        
+        .meta-label {
+            font-size: 0.9rem;
+            color: #B78C4B;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .meta-value {
+            font-size: 1.3rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .gold-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #B78C4B, #B78C4B, #B78C4B, transparent);
+            width: 100%;
+            margin: 20px 0;
+        }
+        
+        .btn-big {
+            display: inline-block;
+            padding: 16px 50px;
+            background: transparent;
+            border: 1px solid #B78C4B;
+            color: #F5E6D3;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-big:hover {
+            background: #B78C4B;
+            color: #121212;
+        }
+        
+        .info-section {
+            margin: 50px 0;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #F5E6D3;
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 3px solid #B78C4B;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .info-card {
+            background: #1D1D1D;
+            padding: 30px;
+            border: 1px solid rgba(183, 140, 75, 0.1);
+        }
+        
+        .info-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #B78C4B;
+            margin-bottom: 20px;
+        }
+        
+        .cast-list {
+            list-style: none;
+        }
+        
+        .cast-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.1);
+        }
+        
+        .cast-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .cast-role {
+            color: #B78C4B;
+        }
+        
+        .acts-section {
+            margin: 50px 0;
+        }
+        
+        .act-item {
+            background: #1D1D1D;
+            margin-bottom: 20px;
+            border: 1px solid rgba(183, 140, 75, 0.1);
+        }
+        
+        .act-header {
+            padding: 20px 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .act-header h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #B78C4B;
+        }
+        
+        .act-content {
+            padding: 0 30px 30px;
+            display: none;
+        }
+        
+        .act-item.active .act-content {
+            display: block;
+        }
+        
+        .aria-list {
+            margin-top: 20px;
+            background: rgba(183, 140, 75, 0.05);
+            padding: 15px;
+        }
+        
+        .aria-list h4 {
+            color: #B78C4B;
+            margin-bottom: 10px;
+        }
+        
+        .aria-list ul {
+            list-style: none;
+        }
+        
+        .aria-list li {
+            padding: 5px 0;
+            border-bottom: 1px dotted rgba(183, 140, 75, 0.2);
+        }
+        
+        .review {
+            background: #1D1D1D;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 3px solid #B78C4B;
+        }
+        
+        .review-author {
+            color: #B78C4B;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .review-date {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-left: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .opera-header {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Харита</h1>
+                <p>театр оперы и балета</p>
+            </div>
+            <div class="nav-links">
+                <a href="index.php">Главная</a>
+                <a href="afisha.php">Афиша</a>
+                <a href="repertoire.php">Репертуар</a>
+                <?php if (isset($_SESSION['user_id'])): ?>
+                    <a href="lk.php">Личный кабинет</a>
+                    <span class="user-name"><?php echo $_SESSION['user_name']; ?></span>
+                <?php else: ?>
+                    <a href="vhod.php">Вход</a>
+                    <a href="reg.php">Регистрация</a>
+                <?php endif; ?>
+            </div>
+        </nav>
+        
+        <div class="breadcrumbs">
+            <a href="index.php">Главная</a> / <a href="repertoire.php">Репертуар</a> / Евгений Онегин
+        </div>
+        
+        <div class="opera-header">
+            <div class="opera-image"></div>
+            <div>
+                <div class="opera-title">
+                    <h1>Евгений Онегин</h1>
+                    <div class="opera-subtitle">П.И. Чайковский | Лирические сцены в 3-х действиях</div>
+                </div>
+                
+                <div class="opera-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Композитор</div>
+                        <div class="meta-value">П.И. Чайковский</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Продолжительность</div>
+                        <div class="meta-value">2 часа 30 мин</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Премьера</div>
+                        <div class="meta-value">1879 г.</div>
+                    </div>
+                </div>
+                
+                <div class="gold-line"></div>
+                
+                <p style="font-size: 1.2rem; margin: 30px 0;">
+                    "Евгений Онегин" — вершина оперного творчества Чайковского. 
+                    По словам композитора, это опера, в которой "стихи Пушкина вдохновляют 
+                    на музыку, потому что в них так много места для музыки". 
+                    Лирическая история о неразделенной любви, гордости и сожалении.
+                </p>
+                
+                <a href="#" class="btn-big">Купить билет</a>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2 class="section-title">Краткое содержание</h2>
+            <div class="acts-section">
+                <div class="act-item active">
+                    <div class="act-header">
+                        <h3>Действие I</h3>
+                        <span style="color: #B78C4B;">▼</span>
+                    </div>
+                    <div class="act-content">
+                        <p>Поместье Лариных. Татьяна и Ольга поют. К ним приезжает сосед Владимир Ленский с другом Евгением Онегиным. Татьяна влюбляется в Онегина с первого взгляда. Вечером она пишет ему письмо с признанием в любви.</p>
+                        <div class="aria-list">
+                            <h4>Известные арии:</h4>
+                            <ul>
+                                <li>Ария Ленского "Я люблю вас, я люблю вас, Ольга"</li>
+                                <li>Сцена письма Татьяны "Пускай погибну я, но прежде"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="act-item">
+                    <div class="act-header">
+                        <h3>Действие II</h3>
+                        <span style="color: #B78C4B;">▼</span>
+                    </div>
+                    <div class="act-content">
+                        <p>Бал в доме Лариных. Онегин, получив письмо Татьяны, объясняет ей, что не создан для семейной жизни. На балу он флиртует с Ольгой, чтобы досадить Ленскому. Оскорбленный Ленский вызывает Онегина на дуэль.</p>
+                        <div class="aria-list">
+                            <h4>Известные арии:</h4>
+                            <ul>
+                                <li>Ария Онегина "Когда бы жизнь домашним кругом"</li>
+                                <li>Ария Ленского "В вашем доме, в вашем доме"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="act-item">
+                    <div class="act-header">
+                        <h3>Действие III</h3>
+                        <span style="color: #B78C4B;">▼</span>
+                    </div>
+                    <div class="act-content">
+                        <p>Петербург. На балу Онегин встречает Татьяну — теперь она княгиня Гремин. Онегин понимает, что любит ее, и пишет ей письмо. Татьяна признается, что все еще любит Онегина, но остается верна мужу.</p>
+                        <div class="aria-list">
+                            <h4>Известные арии:</h4>
+                            <ul>
+                                <li>Ария Гремина "Любви все возрасты покорны"</li>
+                                <li>Ария Онегина "Ужель та самая Татьяна"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2 class="section-title">Действующие лица и исполнители</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>Главные партии</h3>
+                    <ul class="cast-list">
+                        <li><span>Евгений Онегин</span> <span class="cast-role">Андрей Ковалев</span></li>
+                        <li><span>Татьяна Ларина</span> <span class="cast-role">Елена Соколова</span></li>
+                        <li><span>Владимир Ленский</span> <span class="cast-role">Дмитрий Волков</span></li>
+                        <li><span>Ольга Ларина</span> <span class="cast-role">Анна Иванова</span></li>
+                        <li><span>Князь Гремин</span> <span class="cast-role">Михаил Сидоров</span></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>Постановочная группа</h3>
+                    <ul class="cast-list">
+                        <li><span>Режиссер-постановщик</span> <span class="cast-role">Николай Андреев</span></li>
+                        <li><span>Дирижер</span> <span class="cast-role">Владимир Федоров</span></li>
+                        <li><span>Художник по костюмам</span> <span class="cast-role">Мария Васильева</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2 class="section-title">Отзывы зрителей</h2>
+            <div class="review">
+                <div class="review-author">Анна <span class="review-date">10 февраля 2025</span></div>
+                <p>Потрясающая постановка! Сцена письма Татьяны заставила плакать весь зал. Голоса великолепные, оркестр на высоте.</p>
+            </div>
+            <div class="review">
+                <div class="review-author">Михаил <span class="review-date">5 февраля 2025</span></div>
+                <p>Любимая опера. В исполнении нашего театра звучит особенно проникновенно. Ария Ленского перед дуэлью - шедевр.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.querySelectorAll('.act-header').forEach(header => {
+            header.addEventListener('click', function() {
+                this.parentElement.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
